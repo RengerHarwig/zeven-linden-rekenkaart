@@ -1,0 +1,6 @@
+{
+  "name": "Zeven Linden Rekenkaart",
+  "description": "Interactieve digitale rekenkaart voor het voortgezet onderwijs (vmbo, mavo, havo, atheneum) van het Zeven Linden College.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
