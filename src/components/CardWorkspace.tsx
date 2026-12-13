@@ -85,14 +85,14 @@ export function CardWorkspace({
         <button
           type="button"
           onClick={onGoHome}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 hover:text-[#5EEAD4] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4B5E5C] hover:text-[#0E7C7B] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Alle 8 kaarten</span>
         </button>
 
         <div className="flex items-center gap-2 overflow-x-auto">
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-800 border border-slate-700/80 rounded-lg">
+          <div className="inline-flex items-center gap-1 p-1 bg-[#EEF3F1] rounded-lg">
             {REKENKAARTEN.map((c) => {
               const active = c.id === cardId;
               return (
@@ -106,7 +106,7 @@ export function CardWorkspace({
                   className={`min-w-9 h-9 math-num text-xs font-semibold rounded-md transition-colors cursor-pointer ${
                     active
                       ? 'bg-[#0E7C7B] text-white'
-                      : 'text-slate-200 hover:bg-slate-700 hover:text-white'
+                      : 'text-[#4B5E5C] hover:bg-white hover:text-[#142221]'
                   }`}
                 >
                   {c.id}
@@ -122,8 +122,8 @@ export function CardWorkspace({
             title="Grotere tekst aan of uit"
             className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               largeText
-                ? 'bg-[#0E7C7B] border-[#2DD4BF] text-white'
-                : 'bg-slate-800 border-slate-700 text-slate-100 hover:border-[#2DD4BF]'
+                ? 'bg-[#E6F4F3] border-[#0E7C7B] text-[#0A6362]'
+                : 'bg-white border-[#D9E2DF] text-[#4B5E5C] hover:text-[#142221]'
             }`}
           >
             <Type className="w-3.5 h-3.5" aria-hidden="true" />
@@ -133,25 +133,25 @@ export function CardWorkspace({
       </div>
 
       {/* Titelblok + Mode-schakelaar (Uitleg / Zelf proberen / Oefenen per vak) */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 mb-6 border-b border-slate-800">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pb-6 mb-6 border-b border-[#D9E2DF]">
         <div>
-          <p className="text-xs font-medium text-slate-300 flex items-center gap-1.5">
-            <span className="math-num font-semibold text-[#5EEAD4]">Kaart {meta.numberLabel}</span>
+          <p className="text-xs font-medium text-[#4B5E5C] flex items-center gap-1.5">
+            <span className="math-num font-semibold text-[#0E7C7B]">Kaart {meta.numberLabel}</span>
             <span aria-hidden="true">·</span>
             <span>{meta.categoryLabel}</span>
             <span aria-hidden="true">·</span>
             <span>{meta.stepCount} stappen</span>
           </p>
-          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white mt-1">
+          <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#142221] mt-1">
             {meta.title}
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 mt-1.5 max-w-2xl">{meta.summary}</p>
+          <p className="text-sm sm:text-base text-[#4B5E5C] mt-1.5 max-w-2xl">{meta.summary}</p>
         </div>
 
         <div
           role="tablist"
           aria-label="Kies leerlaag"
-          className="inline-flex flex-wrap p-1 bg-slate-800 border border-slate-700/80 rounded-lg self-start lg:self-auto shrink-0"
+          className="inline-flex flex-wrap p-1 bg-[#EEF3F1] rounded-lg self-start lg:self-auto shrink-0"
         >
           <button
             type="button"
@@ -161,7 +161,7 @@ export function CardWorkspace({
             className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               tab === 'uitleg'
                 ? 'bg-white text-[#142221] shadow-xs'
-                : 'text-slate-200 hover:text-white'
+                : 'text-[#4B5E5C] hover:text-[#142221]'
             }`}
           >
             Stap-voor-stap uitleg
@@ -174,7 +174,7 @@ export function CardWorkspace({
             className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
               tab === 'proberen'
                 ? 'bg-white text-[#142221] shadow-xs'
-                : 'text-slate-200 hover:text-white'
+                : 'text-[#4B5E5C] hover:text-[#142221]'
             }`}
           >
             Zelf proberen
@@ -187,19 +187,13 @@ export function CardWorkspace({
             className={`px-3.5 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer inline-flex items-center gap-1.5 ${
               tab === 'oefenen'
                 ? 'bg-white text-[#142221] shadow-xs'
-                : 'text-slate-200 hover:text-white'
+                : 'text-[#4B5E5C] hover:text-[#142221]'
             }`}
           >
             <span>Oefenen per vak</span>
             <span
               className={`math-num text-xs font-semibold ${
-                tab === 'oefenen'
-                  ? cardSolvedCount === cardExercises.length
-                    ? 'text-[#3E6F18]'
-                    : 'text-[#0E7C7B]'
-                  : cardSolvedCount === cardExercises.length
-                    ? 'text-[#A3E635]'
-                    : 'text-[#5EEAD4]'
+                cardSolvedCount === cardExercises.length ? 'text-[#3E6F18]' : 'text-[#0E7C7B]'
               }`}
             >
               {cardSolvedCount}/{cardExercises.length}
@@ -214,13 +208,13 @@ export function CardWorkspace({
       {/* Vorige / volgende kaart navigatie */}
       <nav
         aria-label="Vorige en volgende rekenkaart"
-        className="mt-10 pt-6 border-t border-slate-800 flex items-center justify-between gap-4"
+        className="mt-10 pt-6 border-t border-[#D9E2DF] flex items-center justify-between gap-4"
       >
         {prevId ? (
           <button
             type="button"
             onClick={() => switchCard(prevId)}
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-200 hover:text-[#5EEAD4] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#142221] hover:text-[#0E7C7B] transition-colors cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" aria-hidden="true" />
             <span>
@@ -235,7 +229,7 @@ export function CardWorkspace({
           <button
             type="button"
             onClick={() => switchCard(nextId)}
-            className="inline-flex items-center gap-2 text-sm font-medium text-slate-200 hover:text-[#5EEAD4] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#142221] hover:text-[#0E7C7B] transition-colors cursor-pointer"
           >
             <span>
               {getCardMeta(nextId).numberLabel}. {getCardMeta(nextId).shortTitle}
@@ -246,7 +240,7 @@ export function CardWorkspace({
           <button
             type="button"
             onClick={onGoHome}
-            className="text-sm font-medium text-[#5EEAD4] hover:underline cursor-pointer"
+            className="text-sm font-medium text-[#0E7C7B] hover:underline cursor-pointer"
           >
             Terug naar overzicht
           </button>

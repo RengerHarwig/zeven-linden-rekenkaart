@@ -40,13 +40,13 @@ export function Header({ activeCard, onGoHome, onSelectCard, onOpenFinder }: Hea
   };
 
   return (
-    <header className="sticky top-0 z-30 bg-[#0f172a]/95 backdrop-blur-sm border-b border-slate-800">
+    <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-[#D9E2DF]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single text element wordmark */}
         <button
           type="button"
           onClick={onGoHome}
-          className="font-display text-lg font-bold tracking-tight text-white hover:text-[#5EEAD4] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="font-display text-lg font-bold tracking-tight text-[#142221] hover:text-[#0E7C7B] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           Zeven Linden Rekenkaart
         </button>
@@ -64,8 +64,8 @@ export function Header({ activeCard, onGoHome, onSelectCard, onOpenFinder }: Hea
               aria-current={item.active ? 'page' : undefined}
               className={`py-1 transition-colors whitespace-nowrap shrink-0 cursor-pointer border-b-2 ${
                 item.active
-                  ? 'text-[#5EEAD4] border-[#2DD4BF] font-semibold'
-                  : 'text-slate-300 border-transparent hover:text-white hover:border-slate-600'
+                  ? 'text-[#0E7C7B] border-[#0E7C7B] font-semibold'
+                  : 'text-[#4B5E5C] border-transparent hover:text-[#142221] hover:border-[#D9E2DF]'
               }`}
             >
               {item.label}
@@ -79,7 +79,7 @@ export function Header({ activeCard, onGoHome, onSelectCard, onOpenFinder }: Hea
             type="button"
             onClick={onOpenFinder}
             title="Snel kiezen (Ctrl+K)"
-            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0E7C7B] hover:bg-[#119998] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-[#0E7C7B] hover:bg-[#0A6362] rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Search className="w-4 h-4" aria-hidden="true" />
             <span>Snel kiezen</span>
@@ -90,7 +90,7 @@ export function Header({ activeCard, onGoHome, onSelectCard, onOpenFinder }: Hea
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Menu sluiten' : 'Menu openen'}
             aria-expanded={mobileOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-700 text-slate-100 hover:bg-slate-800 cursor-pointer"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#D9E2DF] text-[#142221] hover:bg-[#EEF3F1] cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -100,7 +100,7 @@ export function Header({ activeCard, onGoHome, onSelectCard, onOpenFinder }: Hea
       {mobileOpen && (
         <nav
           aria-label="Mobiele navigatie"
-          className="md:hidden border-t border-slate-800 bg-[#0f172a] px-4 py-3 flex flex-col gap-1"
+          className="md:hidden border-t border-[#D9E2DF] bg-white px-4 py-3 flex flex-col gap-1"
         >
           {navItems.map((item) => (
             <button
@@ -110,8 +110,8 @@ export function Header({ activeCard, onGoHome, onSelectCard, onOpenFinder }: Hea
               aria-current={item.active ? 'page' : undefined}
               className={`w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                 item.active
-                  ? 'bg-slate-800 text-[#5EEAD4] font-semibold'
-                  : 'text-slate-200 hover:bg-slate-800/70 hover:text-white'
+                  ? 'bg-[#E6F4F3] text-[#0A6362] font-semibold'
+                  : 'text-[#142221] hover:bg-[#EEF3F1]'
               }`}
             >
               {item.label}

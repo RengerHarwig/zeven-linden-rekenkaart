@@ -193,7 +193,7 @@ export function OverviewPage({
         <div
           role="tablist"
           aria-label="Filter rekenkaarten op onderwerp"
-          className="inline-flex flex-wrap items-center gap-1 p-1 bg-slate-800 border border-slate-700/80 rounded-lg self-start"
+          className="inline-flex flex-wrap items-center gap-1 p-1 bg-[#EEF3F1] rounded-lg self-start"
         >
           {FILTERS.map((item) => {
             const active = filter === item.id;
@@ -207,7 +207,7 @@ export function OverviewPage({
                 className={`px-3.5 py-2 text-xs sm:text-sm font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-white text-[#142221] shadow-xs'
-                    : 'text-slate-200 hover:text-white'
+                    : 'text-[#4B5E5C] hover:text-[#142221]'
                 }`}
               >
                 {item.label}
@@ -222,8 +222,8 @@ export function OverviewPage({
           aria-pressed={largeText}
           className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 self-start sm:self-auto cursor-pointer ${
             largeText
-              ? 'bg-[#0E7C7B] border-[#2DD4BF] text-white'
-              : 'bg-slate-800 border-slate-700 text-slate-100 hover:border-[#2DD4BF]'
+              ? 'bg-[#E6F4F3] border-[#0E7C7B] text-[#0A6362]'
+              : 'bg-white border-[#D9E2DF] text-[#4B5E5C] hover:text-[#142221]'
           }`}
         >
           <Type className="w-4 h-4" aria-hidden="true" />

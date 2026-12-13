@@ -328,7 +328,7 @@ export function TeacherToolPage({ onGoHome, onPreviewAsStudent }: TeacherToolPag
         <button
           type="button"
           onClick={onGoHome}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 hover:text-[#5EEAD4] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4B5E5C] hover:text-[#0E7C7B] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Terug naar alle 8 rekenkaarten</span>

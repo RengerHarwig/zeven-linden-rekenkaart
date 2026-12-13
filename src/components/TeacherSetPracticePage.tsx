@@ -205,7 +205,7 @@ export function TeacherSetPracticePage({
           <button
             type="button"
             onClick={onBackToTeacherTool}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5EEAD4] hover:text-[#99F6E4] cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0E7C7B] hover:text-[#0A6362] cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Terug naar docententool (bewerken & QR-code)</span>
@@ -214,14 +214,14 @@ export function TeacherSetPracticePage({
           <button
             type="button"
             onClick={onExitSet}
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-200 hover:text-[#5EEAD4] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4B5E5C] hover:text-[#0E7C7B] transition-colors cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" aria-hidden="true" />
             <span>Sluit oefenset en ga naar alle 8 kaarten</span>
           </button>
         )}
 
-        <span className="math-num text-xs sm:text-sm font-semibold text-[#A3E635]">
+        <span className="math-num text-xs sm:text-sm font-semibold text-[#3E6F18]">
           {solvedCount} van {teacherSet.exercises.length} opgelost
         </span>
       </div>

@@ -179,7 +179,7 @@ export default function App() {
   const showTeacherReturnBar = activeTeacherSet !== null && view !== 'teacher-set';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#0f172a] text-[#142221]">
+    <div className="min-h-screen flex flex-col bg-[#F6F8F7] text-[#142221]">
       <a
         href="#hoofdinhoud"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0E7C7B] focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold focus:shadow-lg"
@@ -196,12 +196,12 @@ export default function App() {
 
       {/* Terugkeerbalk als een leerling vanuit een docentenset even een rekenkaart bekijkt */}
       {showTeacherReturnBar && activeTeacherSet && (
-        <div className="bg-[#132A2E] border-b border-[#0E7C7B]/50">
+        <div className="bg-[#E6F4F3] border-b border-[#0E7C7B]/30">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <p className="text-xs sm:text-sm text-slate-100">
-              <span className="font-semibold text-[#5EEAD4]">Oefenset actief:</span>{' '}
+            <p className="text-xs sm:text-sm text-[#142221]">
+              <span className="font-semibold text-[#0A6362]">Oefenset actief:</span>{' '}
               {activeTeacherSet.title}{' '}
-              <span className="math-num text-slate-300">
+              <span className="math-num text-[#4B5E5C]">
                 ({teacherSetSolvedIds.length}/{activeTeacherSet.exercises.length} opgelost)
               </span>
             </p>
@@ -222,7 +222,7 @@ export default function App() {
                 type="button"
                 onClick={handleExitTeacherSet}
                 aria-label="Sluit tijdelijke oefenset"
-                className="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800 cursor-pointer"
+                className="p-1.5 rounded-lg text-[#4B5E5C] hover:text-[#142221] hover:bg-white/60 cursor-pointer"
               >
                 <X className="w-4 h-4" aria-hidden="true" />
               </button>
@@ -308,15 +308,15 @@ export default function App() {
         )}
       </div>
 
-      <footer className="border-t border-slate-800 bg-[#0b1120] mt-12">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300">
+      <footer className="border-t border-[#D9E2DF] bg-white mt-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#4B5E5C]">
           <span>Zeven Linden College · Digitale Rekenkaart (vmbo · mavo · havo · atheneum)</span>
           <div className="flex flex-wrap items-center gap-4">
             <span>Alle 8 onderdelen · Universele aanpak</span>
             <button
               type="button"
               onClick={handleOpenTeacherTool}
-              className="inline-flex items-center gap-1.5 font-semibold text-[#5EEAD4] hover:text-[#99F6E4] underline underline-offset-4 cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-semibold text-[#0E7C7B] hover:text-[#0A6362] underline underline-offset-4 cursor-pointer"
             >
               <QrCode className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Voor docenten: extra opgaven & QR-code</span>
