@@ -39,7 +39,17 @@ function saveSessionTeacherSolved(key: string, ids: string[]): void {
   }
 }
 
+function detectEmbeddedIframe(): boolean {
+  try {
+    return window.self !== window.top;
+  } catch {
+    // Cross-origin melding op window.top betekent dat de app in een iframe draait
+    return true;
+  }
+}
+
 export default function App() {
+  const [isEmbedded] = useState<boolean>(() => detectEmbeddedIframe());
   const [view, setView] = useState<AppView>('home');
   const [activeCard, setActiveCard] = useState<CardId | null>(null);
   const [finderOpen, setFinderOpen] = useState(false);
@@ -179,7 +189,11 @@ export default function App() {
   const showTeacherReturnBar = activeTeacherSet !== null && view !== 'teacher-set';
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F6F8F7] text-[#142221]">
+    <div
+      className={`${
+        isEmbedded ? '' : 'min-h-screen '
+      }flex flex-col bg-[#F6F8F7] text-[#142221]`}
+    >
       <a
         href="#hoofdinhoud"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#0E7C7B] focus:text-white focus:rounded-lg focus:text-sm focus:font-semibold focus:shadow-lg"
@@ -258,7 +272,7 @@ export default function App() {
         </div>
       )}
 
-      <div className="flex-1">
+      <div className={isEmbedded ? undefined : 'flex-1'}>
         {/* Bewaar docententool-concept tijdens voorbeeldweergave voor leerling */}
         {hasVisitedTeacherTool && (
           <div className={view === 'teacher-tool' ? undefined : 'hidden'}>
@@ -308,7 +322,9 @@ export default function App() {
         )}
       </div>
 
-      <footer className="border-t border-[#D9E2DF] bg-white mt-12">
+      <footer
+        className={`border-t border-[#D9E2DF] bg-white ${isEmbedded ? 'mt-4' : 'mt-12'}`}
+      >
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#4B5E5C]">
           <span>Zeven Linden College · Digitale Rekenkaart (vmbo · mavo · havo · atheneum)</span>
           <div className="flex flex-wrap items-center gap-4">
